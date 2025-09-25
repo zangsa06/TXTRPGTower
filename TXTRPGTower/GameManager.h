@@ -1,15 +1,27 @@
 ﻿#pragma once
 #include "Player.h"
 #include "Monster.h"
-#include "Boss.h"
+#include "TXTRPG.h"
+#include "Wolf.h"
+#include "Giant.h"
+#include "Knight.h"
+#include <vector>
 
-class Game
+class GameManager
 {
 public:
+	GameManager();
+	void Run();
+	std::string AccessoryName(AccessoryType a);
+
+
+private:
 	Player player;
 	int floor;
-	Game();
-	void Run();
+
 	Monster* CreateMonster(int floor);
-	Boss* CreateBoss(int floor);
+	void BossEnter(Monster* Boss);
+	void ChooseWeapon(Monster* m);
+	bool Battle(Monster* m);
+	void ChooseAccessory();
 };

@@ -1,29 +1,41 @@
 ﻿#include "Monster.h"
-#include <cstdlib>
+#include "Player.h"
+#include "BossDarkSword.h"
+#include "BossFireGiant.h"
+#include "BossTowerGuard.h"
+#include "BossTowerLord.h"
+#include "BossWyvern.h"
+#include <iostream>
 
-Monster::Monster(std::string name, int floor, MonsterType type)
+Monster::Monster(std::string name, int hp, int attack, int defense)
+	: Name(name), MaxHP(hp), HP(hp), Attack(attack), Defense(defense), HealBan(false)
 {
-	Name = name;
-	MaxHP = 30 + floor * 3;
-	HP = MaxHP;
-	Attack = 5 + floor * 3;
-	Attack = 5 + floor * 2;
-	Defense = static_cast<int>(2 + (floor / 2));
-	DropExp = 10 + floor * 3;
-	DropSoul = 5 + floor * 5;
-	CriDef = static_cast<int>(1 + (floor / 2));
-	Type = type;
+}
+
+void Monster::TakeTurn(Player& p)
+{
+	std::cout << Name << "(이)가 공격합니다.\n";
+	p.TakeDamage(Attack);
 }
 
 void Monster::TakeDamage(int Damage)
 {
-	HP -= Damage;
+	int final = Damage - Defense;
+	if (final < 0)
+	{
+		final = 0;
+	}
+	HP -= final;
 	if (HP < 0)
 	{
 		HP = 0;
 	}
+	std::cout << Name << "(이)가 " << final << "의 피해를 입었습니다.(현재 체력 : " << HP << ")\n";
 }
-int Monster::AttackPlayer()
+
+void Monster::SetHealBan(bool state)
 {
-	return Attack;
+	HealBan = state;
 }
+
+

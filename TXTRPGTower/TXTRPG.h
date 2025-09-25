@@ -1,15 +1,5 @@
 ﻿#pragma once
 
-enum MonsterType
-{
-	Beast,
-	Undead,
-	Human,
-	Slime,
-	Giant,
-	MonsterCount
-};
-
 enum WeaponType
 {
 	Sword,
@@ -17,3 +7,14 @@ enum WeaponType
 	Bow,
 	WeaponCount
 };
+
+enum AccessoryType
+{
+	None,
+	Guard,
+	Flame,
+	Heart,
+	Claw
+};
+
+

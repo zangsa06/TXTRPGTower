@@ -123,22 +123,32 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Boss.h" />
+    <ClInclude Include="BossDarkSword.h" />
+    <ClInclude Include="BossTowerGuard.h" />
+    <ClInclude Include="BossFireGiant.h" />
+    <ClInclude Include="BossTowerLord.h" />
     <ClInclude Include="GameManager.h" />
+    <ClInclude Include="Giant.h" />
+    <ClInclude Include="Knight.h" />
     <ClInclude Include="Monster.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="TXTRPG.h" />
-    <ClInclude Include="Weapon.h" />
     <ClInclude Include="Wolf.h" />
+    <ClInclude Include="BossWyvern.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Boss.cpp" />
+    <ClCompile Include="BossDarkSword.cpp" />
+    <ClCompile Include="BossTowerGuard.cpp" />
+    <ClCompile Include="BossFireGiant.cpp" />
+    <ClCompile Include="BossTowerLord.cpp" />
     <ClCompile Include="GameManager.cpp" />
+    <ClCompile Include="Giant.cpp" />
+    <ClCompile Include="Knight.cpp" />
     <ClCompile Include="Monster.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="TXTRPG.cpp" />
-    <ClCompile Include="Weapon.cpp" />
     <ClCompile Include="Wolf.cpp" />
+    <ClCompile Include="BossWyvern.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

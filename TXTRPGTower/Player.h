@@ -7,22 +7,41 @@
 class Player
 {
 public:
-	std::string Name;
+	Player();
+	int GetDefense() const { return Agility / 5; }
+	int GetHP() const { return HP; }
+	int GetMaxHP() const { return MaxHP; }
+
+	void TakeDamage(int Damage);
+	void Heal(int Amount);
+	void AddExp(int exp);
+	void AttackMonster(Monster* m);
+	bool IsAlive() const { return HP > 0; }
+	void ShowStatus() const;
+	void UseSkillChoice(int Choice, Monster* m, int floor);
+	void AddSoul(int soul) { Soul += soul; }
+	void OnNewBattleReset();
+	void GetAccessory(AccessoryType a);
+	void EquipAccessory(AccessoryType a);
+
+	AccessoryType GetEquip() const { return equip; }
+	const std::vector<AccessoryType>& GetOwn() const { return own; }
+	WeaponType GetWeapon() const { return weapon; }
+private:
 	int Level;
 	int HP;
 	int MaxHP;
 	int Attack;
-	int Defense;
 	int Exp;
 	int Soul;
 	bool Shield;
-	WeaponType Weapon;
-	Player(std::string name);
-	void TakeDamage(int Damage);
-	void Heal(int Amount);
-	void Spend(int soul);
-	void AddExp(int exp);
-	void AttackMonster(Monster* m);
-	bool IsAlive() const { return HP > 0; }
+	int Agility;
+	bool Charge;
+	int Lethality;
+
+	std::vector<AccessoryType> own;
+	AccessoryType equip;
+	int GetCritPercent() const;
+	WeaponType weapon;
 };
 

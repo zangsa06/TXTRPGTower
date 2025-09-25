@@ -13,6 +13,12 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="잡몹">
+      <UniqueIdentifier>{65efb7d7-0cd4-40fd-a015-b024f68252de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="보스몹">
+      <UniqueIdentifier>{f57c2cf6-b345-45b1-a272-07c5d5a44580}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="TXTRPG.h">
@@ -27,14 +33,29 @@
     <ClInclude Include="GameManager.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="Boss.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Weapon.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
     <ClInclude Include="Wolf.h">
-      <Filter>헤더 파일</Filter>
+      <Filter>잡몹</Filter>
+    </ClInclude>
+    <ClInclude Include="Giant.h">
+      <Filter>잡몹</Filter>
+    </ClInclude>
+    <ClInclude Include="Knight.h">
+      <Filter>잡몹</Filter>
+    </ClInclude>
+    <ClInclude Include="BossDarkSword.h">
+      <Filter>보스몹</Filter>
+    </ClInclude>
+    <ClInclude Include="BossFireGiant.h">
+      <Filter>보스몹</Filter>
+    </ClInclude>
+    <ClInclude Include="BossTowerGuard.h">
+      <Filter>보스몹</Filter>
+    </ClInclude>
+    <ClInclude Include="BossTowerLord.h">
+      <Filter>보스몹</Filter>
+    </ClInclude>
+    <ClInclude Include="BossWyvern.h">
+      <Filter>보스몹</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -50,14 +71,29 @@
     <ClCompile Include="GameManager.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="Boss.cpp">
-      <Filter>소스 파일</Filter>
+    <ClCompile Include="Giant.cpp">
+      <Filter>잡몹</Filter>
     </ClCompile>
-    <ClCompile Include="Weapon.cpp">
-      <Filter>소스 파일</Filter>
+    <ClCompile Include="Knight.cpp">
+      <Filter>잡몹</Filter>
     </ClCompile>
     <ClCompile Include="Wolf.cpp">
-      <Filter>소스 파일</Filter>
+      <Filter>잡몹</Filter>
+    </ClCompile>
+    <ClCompile Include="BossDarkSword.cpp">
+      <Filter>보스몹</Filter>
+    </ClCompile>
+    <ClCompile Include="BossFireGiant.cpp">
+      <Filter>보스몹</Filter>
+    </ClCompile>
+    <ClCompile Include="BossTowerGuard.cpp">
+      <Filter>보스몹</Filter>
+    </ClCompile>
+    <ClCompile Include="BossTowerLord.cpp">
+      <Filter>보스몹</Filter>
+    </ClCompile>
+    <ClCompile Include="BossWyvern.cpp">
+      <Filter>보스몹</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

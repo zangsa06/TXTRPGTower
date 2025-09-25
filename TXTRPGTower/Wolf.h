@@ -4,7 +4,9 @@
 class Wolf : public Monster
 {
 public:
-	Wolf() = default;
-	virtual ~Wolf() {}
+	Wolf(int floor);
+	int GetCritResist() const { return CritResist; }
+private:
+	int CritResist;
 };
 
