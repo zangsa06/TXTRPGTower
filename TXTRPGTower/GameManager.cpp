@@ -1,4 +1,5 @@
 ﻿#include "GameManager.h"
+#include "Player.h"
 #include <iostream>
 #include <cstdlib>
 #include <time.h>
@@ -55,14 +56,14 @@ Monster* GameManager::CreateMonster(int floor)
 
 void GameManager::BossEnter(Monster* Boss)
 {
-	std::cout << "보스가 등장합니다.\n" << Boss->GetName() << "\n[체력 : " << Boss->GetHP() << " | 공격 : " << Boss->GetAttack() << " | 방어 : " << Boss->GetDefense() << "]\n전투를 준비하세요\n";
+	std::cout << "=====보스가 등장합니다.=====\n" << Boss->GetName() << "\n[체력 : " << Boss->GetHP() << " | 공격 : " << Boss->GetAttack() << " | 방어 : " << Boss->GetDefense() << "]\n전투를 준비하세요\n";
 }
 
 void GameManager::Run()
 {
 	while (floor <= 50 && player.IsAlive())
 	{
-		std::cout << "\n--- " << floor << "층 ---\n";
+		std::cout << "\n----- " << floor << "층 -----\n";
 		Monster* m = CreateMonster(floor);
 
 		if (floor % 10 == 0)
@@ -132,16 +133,16 @@ void GameManager::ChooseWeapon(Monster* m)
 
 bool GameManager::Battle(Monster* m)
 {
+	player.ShowStatus();
 	player.OnNewBattleReset();
 	std::cout << m->GetName() << "\n체력 : " << m->GetHP() << "\n";
 	ChooseWeapon(m);
 	while (m->IsAlive() && player.IsAlive())
 	{
-		player.ShowStatus();
 		std::cout << m->GetName() << "\n체력 : " << m->GetHP() << "\n[ 1. 공격 2. 차징 3. 회복 4. 도망 ]\n";
 		int Choice;
 		std::cin >> Choice;
-		player.UseSkillChoice(Choice, m, floor);
+		player.ChooseSkill(Choice, m, floor);
 
 		if (m->IsAlive())
 		{
@@ -151,6 +152,7 @@ bool GameManager::Battle(Monster* m)
 	if (player.IsAlive())
 	{
 		std::cout << m->GetName() << "(을)를 처치하였습니다.\n";
+		player.WeaponReset();
 		player.AddSoul(10);
 		player.AddExp(20);
 		return true;
@@ -180,7 +182,7 @@ void GameManager::ChooseAccessory()
 	}
 }
 
-std::string AccessoryName(AccessoryType a)
+std::string GameManager::AccessoryName(AccessoryType a)
 {
 	switch (a)
 	{

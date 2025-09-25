@@ -2,6 +2,7 @@
 
 enum WeaponType
 {
+	Hand,
 	Sword,
 	Spear,
 	Bow,

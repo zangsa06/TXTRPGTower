@@ -18,11 +18,12 @@ public:
 	void AttackMonster(Monster* m);
 	bool IsAlive() const { return HP > 0; }
 	void ShowStatus() const;
-	void UseSkillChoice(int Choice, Monster* m, int floor);
-	void AddSoul(int soul) { Soul += soul; }
+	void ChooseSkill(int Choice, Monster* m, int floor);
+	void AddSoul(int soul);
 	void OnNewBattleReset();
 	void GetAccessory(AccessoryType a);
 	void EquipAccessory(AccessoryType a);
+	void WeaponReset();
 
 	AccessoryType GetEquip() const { return equip; }
 	const std::vector<AccessoryType>& GetOwn() const { return own; }

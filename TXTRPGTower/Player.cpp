@@ -4,7 +4,7 @@
 #include <time.h>
 
 Player::Player()
-	: MaxHP(100), HP(100), Attack(30), Agility(5), Level(1), Exp(0), Soul(0), Lethality(0), Charge(false), Shield(false), weapon(Sword), equip(None)
+	: MaxHP(100), HP(100), Attack(30), Agility(5), Level(1), Exp(0), Soul(0), Lethality(0), Charge(false), Shield(false), weapon(Hand), equip(None)
 {
 	srand((unsigned int)time(0));
 }
@@ -47,6 +47,7 @@ void Player::TakeDamage(int Damage)
 
 void Player::Heal(int Amount)
 {
+	Soul -= 10;
 	HP += Amount;
 	if (HP > MaxHP)
 	{
@@ -106,11 +107,11 @@ void Player::AttackMonster(Monster* m)
 
 void Player::ShowStatus() const
 {
-	std::cout << "[ 체력 : " << HP << "/" << MaxHP << " 공격력 : " << Attack << " 민첩 : " << Agility << " ]\n";
-	std::cout << "[ 레벨 : " << Exp << " 경험치 : " << Exp << "/" << 50 * Level << " 장신구 : " << equip << " ]\n";
+	std::cout << "[ 체력 : " << HP << "/" << MaxHP << " 공격력 : " << Attack << " 민첩 : " << Agility << " 관통력 : " << Lethality <<" ]\n";
+	std::cout << "[ 레벨 : " << Exp << " 경험치 : " << Exp << "/" << 50 * Level << " 영혼량 : " << Soul << " 장신구 : " << equip << " ]\n";
 }
 
-void Player::UseSkillChoice(int Choice, Monster* m, int floor)
+void Player::ChooseSkill(int Choice, Monster* m, int floor)
 {
 	switch (Choice)
 	{
@@ -143,6 +144,12 @@ void Player::UseSkillChoice(int Choice, Monster* m, int floor)
 	}
 }
 
+void Player::AddSoul(int soul)
+{
+	Soul += soul;
+	printf("현재 영혼량 : %d\n", Soul);
+}
+
 void Player::AddExp(int exp)
 {
 	Exp += exp;
@@ -157,10 +164,10 @@ void Player::AddExp(int exp)
 		Level++;
 		Exp -= Require;
 		printf("레벨업\n현재 레벨 : %d\n잔여 경험치 : %d\n", Level, Exp);
-		int Point = Level;
+		int Point = Level - 1;
 		while (Point > 0)
 		{
-			printf("포인트를 사용하세요\n현재 포인트 : %d\n1. 체력\n2. 공격력\n3. 방어력\n", Point);
+			printf("포인트를 사용하세요\n현재 포인트 : %d\n1. 체력\n2. 공격\n3. 민첩\n", Point);
 			int Choice = 0;
 			std::cin >> Choice;
 			if (Choice == 1)
@@ -201,4 +208,21 @@ void Player::EquipAccessory(AccessoryType a)
 {
 	equip = a;
 	std::cout << "현재 장신구 : " << a << "\n";
+}
+
+void Player::WeaponReset()
+{
+	Player p;
+	if (weapon == Sword)
+	{
+		Attack -= 10 * Level;
+	}
+	else if (weapon == Spear)
+	{
+		Lethality -= 5 * Level;
+	}
+	else if (weapon == Bow)
+	{
+		Agility -= 5 * Level;
+	}
 }
